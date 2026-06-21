@@ -1,0 +1,147 @@
+/**
+ * ALLOS Plymouth Boot Animation Script
+ * Pulsing logo animation with deep navy background and cyan glow
+ */
+
+/* ── Background ── */
+Window.SetBackgroundTopColor(0.039, 0.055, 0.153);     /* #0a0e27 */
+Window.SetBackgroundBottomColor(0.024, 0.035, 0.098);   /* #060918 */
+
+/* ── Screen geometry ── */
+screen_width  = Window.GetWidth();
+screen_height = Window.GetHeight();
+
+/* ── Logo ── */
+logo_image = Image("logo.png");
+logo_sprite = Sprite(logo_image);
+logo_width  = logo_image.GetWidth();
+logo_height = logo_image.GetHeight();
+logo_x = (screen_width  - logo_width)  / 2;
+logo_y = (screen_height - logo_height) / 2 - 40;
+logo_sprite.SetPosition(logo_x, logo_y, 10);
+
+/* ── Pulsing animation state ── */
+pulse_direction = 1;
+pulse_opacity = 0.5;
+pulse_min = 0.4;
+pulse_max = 1.0;
+pulse_speed = 0.02;
+
+/* ── Progress bar geometry ── */
+bar_width  = 300;
+bar_height = 4;
+bar_x = (screen_width  - bar_width) / 2;
+bar_y = logo_y + logo_height + 40;
+
+/* ── Progress bar background ── */
+bar_bg_image = Image(bar_width, bar_height);
+bar_bg_image.Clear();
+for (i = 0; i < bar_width; i++) {
+    for (j = 0; j < bar_height; j++) {
+        bar_bg_image.SetPixel(i, j, 0.08, 0.10, 0.20, 0.5);
+    }
+}
+bar_bg_sprite = Sprite(bar_bg_image);
+bar_bg_sprite.SetPosition(bar_x, bar_y, 5);
+
+/* ── Progress bar fill ── */
+bar_fill_image = Image(bar_width, bar_height);
+bar_fill_sprite = Sprite(bar_fill_image);
+bar_fill_sprite.SetPosition(bar_x, bar_y, 6);
+
+/* ── Status text ── */
+status_text_sprite = Sprite();
+status_text_sprite.SetPosition(screen_width / 2, bar_y + 30, 10);
+
+/* ── Global progress state ── */
+progress_value = 0;
+
+/* ── Refresh callback (called every frame) ── */
+fun refresh_callback() {
+    /* Pulse the logo opacity */
+    pulse_opacity += pulse_speed * pulse_direction;
+    if (pulse_opacity >= pulse_max) {
+        pulse_opacity = pulse_max;
+        pulse_direction = -1;
+    }
+    if (pulse_opacity <= pulse_min) {
+        pulse_opacity = pulse_min;
+        pulse_direction = 1;
+    }
+    logo_sprite.SetOpacity(pulse_opacity);
+}
+
+Plymouth.SetRefreshFunction(refresh_callback);
+
+/* ── Boot progress callback ── */
+fun boot_progress_callback(duration, progress) {
+    progress_value = progress;
+
+    /* Redraw the filled portion of the progress bar */
+    fill_width = Math.Int(bar_width * progress);
+    if (fill_width < 1)
+        fill_width = 1;
+
+    bar_fill_image = Image(fill_width, bar_height);
+    bar_fill_image.Clear();
+    for (i = 0; i < fill_width; i++) {
+        for (j = 0; j < bar_height; j++) {
+            /* Cyan fill: #00e5ff → r=0.0, g=0.898, b=1.0 */
+            bar_fill_image.SetPixel(i, j, 0.0, 0.898, 1.0, 1.0);
+        }
+    }
+    bar_fill_sprite.SetImage(bar_fill_image);
+}
+
+Plymouth.SetBootProgressFunction(boot_progress_callback);
+
+/* ── Message callback ── */
+fun message_callback(text) {
+    status_image = Image.Text(text, 0.55, 0.59, 0.71);  /* #8c96b4 muted text */
+    status_text_sprite.SetImage(status_image);
+    text_width = status_image.GetWidth();
+    status_text_sprite.SetPosition(
+        (screen_width - text_width) / 2,
+        bar_y + 30,
+        10
+    );
+}
+
+Plymouth.SetMessageFunction(message_callback);
+
+/* ── Password dialog ── */
+fun display_password_callback(prompt, bullets) {
+    prompt_image = Image.Text(prompt, 0.863, 0.882, 0.941);  /* #dce1f0 */
+    prompt_sprite = Sprite(prompt_image);
+    prompt_width = prompt_image.GetWidth();
+    prompt_sprite.SetPosition(
+        (screen_width - prompt_width) / 2,
+        bar_y + 70,
+        10
+    );
+
+    /* Draw bullet indicators for entered characters */
+    bullet_string = "";
+    for (i = 0; i < bullets; i++) {
+        bullet_string += "● ";
+    }
+    if (bullets > 0) {
+        bullet_image = Image.Text(bullet_string, 0.0, 0.898, 1.0);  /* cyan bullets */
+        bullet_sprite = Sprite(bullet_image);
+        bullet_w = bullet_image.GetWidth();
+        bullet_sprite.SetPosition(
+            (screen_width - bullet_w) / 2,
+            bar_y + 100,
+            10
+        );
+    }
+}
+
+Plymouth.SetDisplayPasswordFunction(display_password_callback);
+
+/* ── Quit callback ── */
+fun quit_callback() {
+    logo_sprite.SetOpacity(1.0);
+}
+
+Plymouth.SetQuitFunction(quit_callback);

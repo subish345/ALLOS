@@ -1,0 +1,21 @@
+{
+    "KPlugin": {
+        "Id": "ALLOS-Dark",
+        "Name": "ALLOS Dark",
+        "Description": "Official dark theme for ALLOS Linux distribution featuring deep navy blues and cyan accents",
+        "Authors": [
+            {
+                "Name": "ALLOS Team",
+                "Email": "team@allos.org"
+            }
+        ],
+        "Category": "Plasma Theme",
+        "License": "GPL-3.0-or-later",
+        "Version": "1.0.0",
+        "Website": "https://allos.org",
+        "EnabledByDefault": true
+    },
+    "X-Plasma-API": "5.0",
+    "X-Plasma-MainScript": "ui/main.qml",
+    "KPackageStructure": "Plasma/Theme"
+}

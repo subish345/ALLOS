@@ -1,0 +1,35 @@
+[General]
+ColorScheme=ALLOS-Dark
+Name=ALLOS Dark
+widgetStyle=kvantum
+fixed font=JetBrains Mono,10,-1,5,50,0,0,0,0,0,Regular
+font=Noto Sans,10,-1,5,50,0,0,0,0,0,Regular
+menuFont=Noto Sans,10,-1,5,50,0,0,0,0,0,Regular
+smallestReadableFont=Noto Sans,8,-1,5,50,0,0,0,0,0,Regular
+toolBarFont=Noto Sans,10,-1,5,50,0,0,0,0,0,Regular
+desktopFont=Noto Sans,10,-1,5,50,0,0,0,0,0,Regular
+taskbarFont=Noto Sans,10,-1,5,50,0,0,0,0,0,Regular
+
+[Icons]
+Theme=Papirus-Dark
+
+[KDE]
+SingleClick=false
+AnimationDurationFactor=1
+ShowDeleteCommand=true
+ShowIconsInMenuItems=true
+ShowIconsOnPushButtons=true
+contrast=4
+widgetStyle=kvantum
+LookAndFeelPackage=ALLOS-Dark
+
+[Toolbar style]
+ToolButtonStyle=TextBesideIcon
+ToolButtonStyleOtherToolbars=TextBesideIcon
+
+[WM]
+activeBackground=10,14,39
+activeFont=Noto Sans,10,-1,5,75,0,0,0,0,0,Bold
+activeForeground=220,225,240
+inactiveBackground=8,11,30
+inactiveForeground=140,150,180

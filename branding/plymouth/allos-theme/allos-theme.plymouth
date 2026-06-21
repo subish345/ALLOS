@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=ALLOS
+Description=Official boot splash theme for ALLOS Linux distribution
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/allos-theme
+ScriptFile=/usr/share/plymouth/themes/allos-theme/allos-theme.script
